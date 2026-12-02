@@ -2,7 +2,7 @@
 
 services:
   postgres:
-    image: postgres:18
+    image: postgres:19
     shm_size: 128mb
     environment:
       POSTGRES_USER: ${PGUSER}
