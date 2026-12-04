@@ -44,7 +44,7 @@ flowchart LR
   ttcore("tt-http-core<br>(Server Impl)")
   csdk("Client SDK")
   cc("Client App")
-  arazzo("Arazzo Configurations")
+  arazzo("Arazzo Configuration")
   web("API Web Page")
 
   oas -->|openapi-generator| ttopen
