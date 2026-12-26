@@ -61,6 +61,7 @@
             packages = with pkgs; [
               # --- others --- #
               rumdl # markdown linter
+              tombi # toml formatter and linter
               just # just a command runner
               typos # check typo issues
               git-cliff # generate changelog
