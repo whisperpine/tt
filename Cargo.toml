@@ -4,7 +4,7 @@
 
 [workspace]
 resolver = "3"
-members = ["tt-openapi", "tt-http-core", "tt-http-app"]
+members = ["tt-http-app", "tt-http-core", "tt-openapi"]
 
 # ----------------- #
 # workspace.package
@@ -12,83 +12,85 @@ members = ["tt-openapi", "tt-http-core", "tt-http-app"]
 
 [workspace.package]
 version = "0.1.0-alpha"
+edition = "2024"
 readme = "README.md"
-authors = ["Yusong Lai <yusonglai64@gmail.com>"]
 repository = "https://github.com/whisperpine/tt"
 license = "MIT OR Apache-2.0"
-edition = "2024"
 
 # ---------------------- #
 # workspace.dependencies
 # ---------------------- #
 
 [workspace.dependencies]
+async-trait = "0.1.88"
 axum = "0.8"
 axum-extra = { version = "0.12", features = ["cookie", "query"] }
-tokio = { version = "1.43.0", features = ["full"] }
-sqlx = { version = "0.9.0", features = [
-  "postgres",
-  "runtime-tokio",
-  "tls-rustls",
-] }
-tracing = "0.1.41"
-tracing-subscriber = { version = "0.3.19", features = ["env-filter"] }
-async-trait = "0.1.88"
-thiserror = "2.0.11"
-uuid = { version = "1", features = ["v4", "serde"] }
 bytes = "1"
 http = "1"
-
-# --------------- #
-# profile.release
-# --------------- #
-
-[profile.release]
-lto = "thin"
-strip = "symbols"
-panic = "abort"
+sqlx = {
+  version = "0.9.0",
+  features = [
+    "postgres",
+    "runtime-tokio",
+    "tls-rustls",
+  ]
+}
+thiserror = "2.0.11"
+tokio = { version = "1.43.0", features = ["full"] }
+tracing = "0.1.41"
+tracing-subscriber = { version = "0.3.19", features = ["env-filter"] }
+uuid = { version = "1", features = ["serde", "v4"] }
 
 # ------------- #
 # linting rules
 # ------------- #
 
+# Clippy lints (https://rust-lang.github.io/rust-clippy/stable/index.html).
+[workspace.lints.clippy]
+allow_attributes = "warn"
+complexity = { level = "warn", priority = -1 }
+# Clippy lint groups (https://doc.rust-lang.org/stable/clippy/lints.html).
+correctness = { level = "warn", priority = -1 }
+empty_enum_variants_with_brackets = "warn"
+exit = "warn"
+imprecise_flops = "warn"
+integer_division = "warn"
+lossy_float_literal = "warn"
+# Indivisual clippy lints (https://rust-lang.github.io/rust-clippy/stable/index.html).
+needless_pass_by_value = "allow"
+pedantic = { level = "warn", priority = -1 }
+perf = { level = "warn", priority = -1 }
+rest_pat_in_fully_bound_structs = "warn"
+str_to_string = "warn"
+style = { level = "warn", priority = -1 }
+suboptimal_flops = "warn"
+suspicious = { level = "warn", priority = -1 }
+verbose_file_reads = "warn"
+
 # Rustc lints (https://doc.rust-lang.org/rustc/lints/index.html).
 [workspace.lints.rust]
+# Temporarily allow the warning introduced by openapi-generator.
+deprecated = "allow"
 # lint groups (https://doc.rust-lang.org/rustc/lints/groups.html)
 deprecated_safe = { level = "deny", priority = -1 }
 future_incompatible = { level = "deny", priority = -1 }
 keyword_idents = { level = "deny", priority = -1 }
-rust_2024_compatibility = { level = "warn", priority = -1 }
 # lint listing (https://doc.rust-lang.org/rustc/lints/listing/index.html)
 missing_debug_implementations = "deny"
+rust_2024_compatibility = { level = "warn", priority = -1 }
 unreachable_pub = "deny"
 unsafe_code = "forbid"
-# Temporarily allow the warning introduced by openapi-generator.
-deprecated = "allow"
 
 # Rustdoc lints (https://doc.rust-lang.org/rustdoc/lints.html).
 [workspace.lints.rustdoc]
 broken_intra_doc_links = "deny"
 unescaped_backticks = "deny"
 
-# Clippy lints (https://rust-lang.github.io/rust-clippy/stable/index.html).
-[workspace.lints.clippy]
-# Clippy lint groups (https://doc.rust-lang.org/stable/clippy/lints.html).
-correctness = { level = "warn", priority = -1 }
-suspicious = { level = "warn", priority = -1 }
-complexity = { level = "warn", priority = -1 }
-style = { level = "warn", priority = -1 }
-perf = { level = "warn", priority = -1 }
-pedantic = { level = "warn", priority = -1 }
-# Indivisual clippy lints (https://rust-lang.github.io/rust-clippy/stable/index.html).
-needless_pass_by_value = "allow"
-rest_pat_in_fully_bound_structs = "warn"
-lossy_float_literal = "warn"
-empty_enum_variants_with_brackets = "warn"
-verbose_file_reads = "warn"
-suboptimal_flops = "warn"
-str_to_string = "warn"
-integer_division = "warn"
-allow_attributes = "warn"
-imprecise_flops = "warn"
-exit = "warn"
+# --------------- #
+# profile.release
+# --------------- #
+
+[profile.release]
+strip = "symbols"
+lto = "thin"
+panic = "abort"
