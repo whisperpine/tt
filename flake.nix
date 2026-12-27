@@ -38,18 +38,16 @@
     in
     {
       overlays.default = final: prev: {
-        rustToolchain =
-          let
-            rust = prev.rust-bin;
-          in
-          # rust.stable.latest.default.override {
-          #   extensions = [ "rust-src" ];
-          #   targets = [ ];
-          # };
-          rust.nightly."2026-11-15".default.override {
-            extensions = [ "rust-src" ];
-            targets = [ ];
-          };
+        # Rust stable toolchain used by ci jobs.
+        rustToolchain-stable = prev.rust-bin.stable.latest.default.override {
+          extensions = [ ];
+          targets = [ ];
+        };
+        # Rust nightly toolchain used during development.
+        rustToolchain-nightly = prev.rust-bin.nightly."2026-11-15".default.override {
+          extensions = [ "rust-src" ];
+          targets = [ ];
+        };
       };
 
       devShells = forEachSupportedSystem (
@@ -70,7 +68,7 @@
               prek # better pre-commit
 
               # --- rust --- #
-              rustToolchain
+              rustToolchain-nightly
               cargo-edit # managing cargo dependencies
               cargo-deny # linting dependencies
               bacon # background code checker
@@ -101,9 +99,16 @@
           gen = pkgs.mkShellNoCC {
             # The Nix packages installed in the dev environment.
             packages = with pkgs; [
-              rustToolchain
+              rustToolchain-nightly
               openapi-generator-cli # generate code based on OAS
               redocly # lint openapi and generate docs
+            ];
+          };
+
+          # This dev environment is used in CI ("nix develop .#cargo").
+          cargo = pkgs.mkShellNoCC {
+            packages = with pkgs; [
+              rustToolchain-stable
             ];
           };
         }

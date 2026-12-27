@@ -13,11 +13,10 @@ workflows:
         - 'docker/setup-qemu-action@v4'
         - 'github/codeql-action@v4'
     '.github/workflows/checks.yml':
+        - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7'
         - 'cachix/install-nix-action@v32'
-        - 'dtolnay/rust-toolchain@stable'
         - 'github/codeql-action@v4'
-        - 'swatinem/rust-cache@v2'
     '.github/workflows/cleanup-ghcr.yml':
         - 'actions/checkout@v7'
     '.github/workflows/redoc.yml':
@@ -30,6 +29,11 @@ workflows:
         - 'actions/checkout@v7'
         - 'cachix/install-nix-action@v32'
 dependencies:
+    'actions/cache@v6.1.0':
+        ref: 'v6.1.0'
+        commit: 'sha1-55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
+        owner_id: 44036562
+        repo_id: 215566462
     'actions/checkout@v7':
         ref: 'v7'
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
@@ -87,18 +91,8 @@ dependencies:
         commit: 'sha1-99012661954931238ded8c8b007157a8430204e1'
         owner_id: 5429470
         repo_id: 288487894
-    'dtolnay/rust-toolchain@stable':
-        ref: 'stable'
-        commit: 'sha1-39008827e6b4319a349e9a42dfc90579dd25f1ca'
-        owner_id: 1940490
-        repo_id: 260749683
     'github/codeql-action@v4':
         ref: 'v4'
         commit: 'sha1-33d7b85da1a04171e211befe2c739303b9a4c066'
         owner_id: 9919
         repo_id: 259445878
-    'swatinem/rust-cache@v2':
-        ref: 'v2'
-        commit: 'sha1-d1527c8f67ef9af357290475d4af4b0fab8f12e0'
-        owner_id: 580492
-        repo_id: 298565987
